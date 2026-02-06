@@ -5,11 +5,6 @@ import "dotenv/config";
 
 const app = express();
 
-// Route de test GET
-app.get("/webhook/github", (req, res) => {
-  res.send("Webhook listener actif ! Utilisez POST pour envoyer des webhooks GitHub.");
-});
-
 app.post(
   "/webhook/github",
   express.raw({ type: "*/*" }),
