@@ -26,11 +26,11 @@ npm install
 Write-Host "Starting app..."
 $npmScripts = (npm run) | Out-String
 if ($npmScripts -match "\sstart\s") {
-  Start-Process -FilePath "npm" -ArgumentList "run","start" -RedirectStandardOutput "app.log" -RedirectStandardError "app.err.log"
+  Start-Process -FilePath "cmd.exe" -ArgumentList "/c","npm","run","start" -RedirectStandardOutput "app.log" -RedirectStandardError "app.err.log"
   Write-Host "Started with: npm run start"
 }
 elseif ($npmScripts -match "\sdev\s") {
-  Start-Process -FilePath "npm" -ArgumentList "run","dev","--","--host","0.0.0.0" -RedirectStandardOutput "app.log" -RedirectStandardError "app.err.log"
+  Start-Process -FilePath "cmd.exe" -ArgumentList "/c","npm","run","dev","--","--host","0.0.0.0" -RedirectStandardOutput "app.log" -RedirectStandardError "app.err.log"
   Write-Host "Started with: npm run dev"
 }
 else {
